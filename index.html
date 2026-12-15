@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101c2b">
+  <title>SONORA · Binaural Orchestrator</title>
+  <style>
+:root{--bg:#f4f6f9;--ink:#142133;--muted:#617086;--line:#dce3eb;--card:#fff;--dark:#152338;--accent:#3564d8;--radius:15px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px;line-height:1.45}
+button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.48}main{max-width:1460px;margin:0 auto;padding:0 28px 50px}.topbar{background:#121e2e;color:white;display:flex;align-items:center;justify-content:space-between;padding:17px max(26px,calc((100% - 1404px)/2));border-bottom:1px solid #26364b}.brand{display:flex;align-items:center;gap:13px}.brand strong{display:block;font-size:17px;letter-spacing:3px;font-weight:800}.brand span{display:block;font-size:11px;color:#a7b6cb;letter-spacing:.5px}.wave-logo{display:flex;gap:3px;height:27px;align-items:center}.wave-logo i{display:block;background:#90b6ff;border-radius:3px;width:3px;height:13px}.wave-logo i:nth-child(2),.wave-logo i:nth-child(4){height:23px}.wave-logo i:nth-child(3){height:29px;background:#f0ba66}.topmeta{color:#cad5e3;font-size:12px}.led{display:inline-block;width:7px;height:7px;border-radius:50%;background:#6bddb0;margin-right:5px;box-shadow:0 0 0 3px #6bddb01a}.sep{color:#617086;padding:0 7px}
+.intro{padding:42px 0 30px}.eyebrow{font-size:10px;letter-spacing:2.2px;font-weight:800;color:#617d9f}.intro h1{font-size:clamp(30px,4vw,51px);letter-spacing:-1.5px;margin:9px 0 10px;line-height:1.16;font-weight:760}.intro h1 em{font-weight:400;font-family:Georgia,serif;color:#426bb8}.intro p{font-size:15px;color:var(--muted);max-width:740px;margin:0 0 23px}.keyline{display:flex;gap:25px;flex-wrap:wrap;color:#718096;font-size:12px}.keyline b{font-size:16px;color:#182a43;font-weight:750;margin-right:5px}
+.panel{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);box-shadow:0 7px 32px #14213307}.console{padding:23px 26px}.console-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:19px}.console h2,.workspace-heading h2{font-size:20px;letter-spacing:-.5px;margin:3px 0 0}.status{display:inline-flex;align-items:center;gap:8px;background:#edf5f1;color:#2a7b5e;border:1px solid #cfebda;border-radius:99px;padding:6px 10px;font-size:12px;font-weight:650}.status.busy{background:#fff6e7;color:#9a651f;border-color:#ecd9b9}.status.error{background:#fff0f1;color:#b34454;border-color:#efcad2}.status-dot{height:7px;width:7px;border-radius:50%;background:currentColor}.transport{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.button{border:1px solid #d4dce7;background:#fff;color:#2e4262;padding:10px 15px;min-height:40px;border-radius:9px;font-size:13px;font-weight:670;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;white-space:nowrap;transition:background .13s,border-color .13s}.button:hover:not(:disabled):not(.disabled){border-color:#91a9d4;background:#f3f7ff}.button.primary{color:#fff;background:#345dc5;border-color:#345dc5}.button.primary:hover{background:#254ba9}.button.dark{color:white;background:#24334a;border-color:#24334a}.button.dark:hover{background:#142135}.button.secondary{background:#eaf0fe;border-color:#cfdaef;color:#2c56ba}.button.disabled{pointer-events:none;opacity:.43}.play-icon{font-size:12px}.options{display:flex;gap:13px;flex-wrap:wrap;margin-top:18px;padding-top:17px;border-top:1px solid #e7ebf1}.options label,.point-panel label{color:#66748a;font-size:11px;letter-spacing:.25px;display:flex;flex-direction:column;gap:5px}.options select,.point-panel input{min-width:142px;border-radius:7px;padding:8px 9px;background:#fbfcfe;border:1px solid #d9e1ed;outline:none;color:#1c2f4a}.options select:focus,.point-panel input:focus{border-color:#557ed9;box-shadow:0 0 0 3px #527bdb1c}.render-info{margin-top:15px;color:#5c6f83;font-size:12px}.audio-preview{width:100%;height:36px;margin-top:12px;display:none}.audio-preview.ready{display:block}.helper{display:block;margin-top:10px;color:#8a97a8;font-size:11px}
+.workspace-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:41px 0 17px}.workspace-heading h2{font-size:24px}.workspace-heading p{margin:6px 0 0;color:#74839a;font-size:13px}.file-actions{display:flex;gap:6px;flex-wrap:wrap}.file-actions .button{padding:8px 12px;min-height:36px;font-size:12px}
+.point-panel{position:sticky;top:6px;z-index:20;display:flex;align-items:center;gap:16px;padding:12px 18px;border:1px solid #d5dfec;background:#fdfefeef;backdrop-filter:blur(12px);border-radius:12px;margin-bottom:16px;box-shadow:0 5px 14px #1d37650c}.point-icon{font-size:24px;color:#4a75be}.point-intro{flex:1;min-width:160px}.point-intro strong{display:block;font-size:14px}.point-intro small{display:block;font-size:11px;color:#8491a3}.point-panel input{min-width:0;width:120px}.point-unit{color:#7285a0;min-width:22px;font-size:12px;align-self:end;margin-bottom:11px}
+.tracks{display:flex;flex-direction:column;gap:15px}.track{border:1px solid #dae2eb;border-radius:13px;overflow:hidden;background:white;box-shadow:0 4px 18px #1b2e4d06}.track-head{display:flex;align-items:center;justify-content:space-between;padding:13px 19px;background:#fcfdff;border-bottom:1px solid #e9edf3;gap:10px}.track-info{display:flex;align-items:center;gap:12px}.track-mark{width:6px;height:31px;border-radius:4px;background:var(--track-color)}.track-label strong{display:block;font-size:17px;letter-spacing:-.3px}.track-label span{display:block;font-size:11px;color:#8b96a7}.track-check{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#56657a;cursor:pointer}.track-check input{appearance:none;width:34px;height:20px;border-radius:20px;background:#ccd4df;position:relative;transition:background .18s;outline:none}.track-check input:after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;background:white;box-shadow:0 1px 3px #0002;border-radius:50%;transition:transform .18s}.track-check input:checked{background:#416bcc}.track-check input:checked:after{transform:translateX(14px)}.track:not(.enabled) .plots{opacity:.48}.plots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}.plot{min-width:0;padding:14px 17px 12px;border-right:1px solid #ebeff4}.plot:last-child{border-right:0}.plot-top{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:4px}.plot-name{display:flex;align-items:center;gap:7px;color:#273c58;font-weight:750;font-size:12px}.plot-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--track-color)}.plot select{font-size:10px;border:0;background:#f0f4f9;color:#53677f;padding:5px 6px;border-radius:5px}.plot canvas{width:100%;height:158px;display:block;cursor:crosshair;touch-action:none;user-select:none}.plot-sub{display:flex;justify-content:space-between;color:#97a3b1;font-size:10px;margin:0 5px 0 35px}.plot-sub span:first-child{font-weight:600;color:#6e82a0}
+.bottom-note{border-top:1px solid #dfe6ee;margin-top:32px;padding-top:21px;color:#718196;max-width:840px}.bottom-note strong{color:#40536b}.bottom-note p{margin-top:6px;font-size:12px;line-height:1.7}footer{font-size:11px;color:#93a2b2;margin-top:42px}#toast{position:fixed;bottom:25px;right:25px;max-width:min(420px,calc(100% - 40px));padding:12px 18px;border-radius:10px;background:#1d2f48;color:white;font-size:13px;box-shadow:0 10px 35px #0a1b3640;opacity:0;transform:translateY(7px);transition:.2s;pointer-events:none;z-index:90}#toast.visible{opacity:1;transform:translateY(0)}
+@media(max-width:1050px){main{padding:0 16px 40px}.plots{grid-template-columns:1fr}.plot{border-right:0;border-bottom:1px solid #ebeff4}.plot:last-child{border-bottom:0}.plot canvas{height:148px}.point-panel{top:0}.topbar{padding:15px 20px}}@media(max-width:630px){.topmeta{display:none}.console{padding:17px}.intro{padding:29px 0 24px}.point-panel{gap:8px;flex-wrap:wrap}.point-intro{flex-basis:calc(100% - 48px)}.point-panel label{flex:1}.point-panel input{width:100%}.point-unit{align-self:center}.transport .button{flex:1}.options label{flex:1}.keyline{gap:10px 16px}.workspace-heading{margin-top:28px}}
+
+.options input[type=range]{accent-color:#345dc5;min-width:140px}.status{max-width:100%;white-space:normal}.helper{color:#617086}.button:disabled{pointer-events:none}</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="wave-logo"><i></i><i></i><i></i><i></i><i></i></div>
+      <div><strong>SONORA</strong><span>Binaural Orchestrator</span></div>
+    </div>
+    <div class="topmeta"><span class="led"></span> Python / WebAssembly <span class="sep">/</span> Local browser</div>
+  </header>
+  <main>
+    <section class="intro">
+      <div class="eyebrow">STEREO FREQUENCY COMPOSITION</div>
+      <h1>Shape sound <em>over time.</em></h1>
+      <p>Five independently programmable binaural layers. Shape each amplitude, beat frequency and carrier with twelve draggable control points. Render a phase-continuous, 100-second stereo composition.</p>
+      <div class="keyline">
+        <span><b>100</b> seconds</span><span><b>12</b> points per curve</span><span><b>3</b> curves per layer</span>
+        <span><b id="enabledCount">4</b> active layers</span>
+      </div>
+    </section>
+
+    <section class="panel console" aria-label="Audio controls">
+      <div class="console-title"><div><span class="eyebrow">TRANSPORT</span><h2>Render &amp; playback</h2></div><div class="status" id="status" role="status" aria-live="polite"><span class="status-dot"></span> Ready</div></div>
+      <div class="transport">
+        <button id="renderBtn" class="button primary">◇ Render WAV</button>
+        <button id="playPi" class="button secondary" disabled><span class="play-icon">▶</span> Play stereo</button>
+        <button id="stopPi" class="button dark" disabled>■ Stop / Cancel</button>
+        <a id="downloadWav" class="button ghost disabled" href="#" download="binaural_orchestration_100s.wav" aria-disabled="true">↓ Download WAV</a>
+      </div>
+      <div class="options">
+        <label>Playback volume <span id="volumeLabel">15%</span><input id="volume" type="range" min="0" max="100" value="15" aria-label="Playback volume"></label>
+        <label>Sample rate <select id="sampleRate"><option value="44100">44.1 kHz</option><option value="48000">48 kHz</option><option value="96000">96 kHz</option></select></label>
+        <label>Bit depth <select id="bitDepth"><option value="16">16 bit</option><option value="24">24 bit</option></select></label>
+      </div>
+      <div class="render-info" id="renderInfo">Stereo: left = carrier · right = carrier + beat. Audio is gently attenuated only if the mix would clip.</div>
+      <audio id="preview" controls preload="none" class="audio-preview" aria-label="Preview rendered stereo in browser"></audio>
+      <small class="helper">Render first, then play or download. Audio uses your device’s selected output, including Bluetooth earbuds. Start with your device volume low; use stereo headphones and turn off mono audio. First render downloads Python and scientific libraries. 96 kHz / 24-bit may use substantial memory on mobile devices.</small>
+    </section>
+
+    <section class="workspace-heading">
+      <div><div class="eyebrow">THE TIMELINE</div><h2>Frequency layers</h2><p>Drag any point vertically to change its value, or horizontally to change its time. Click a point for exact numeric editing.</p></div>
+      <div class="file-actions"><button id="resetBtn" class="button ghost">↺ Reset example</button><button id="exportBtn" class="button ghost">⇩ Save project</button><button id="importBtn" class="button ghost">⇧ Open project</button><input type="file" id="importFile" accept="application/json,.json" hidden></div>
+    </section>
+
+    <section class="point-panel" id="pointPanel" aria-label="Selected control point">
+      <div class="point-icon">✦</div><div class="point-intro"><span class="eyebrow">POINT INSPECTOR</span><strong id="selectionName">Select a control point</strong><small id="selectionDescription">All 15 curves have twelve points.</small></div>
+      <label>Time (seconds)<input id="pointTime" type="number" min="0" max="100" step="0.1" disabled></label>
+      <label>Value<input id="pointValue" type="number" step="0.1" disabled></label>
+      <div class="point-unit" id="pointUnit">—</div>
+    </section>
+    <div id="tracks" class="tracks" aria-label="Track editors"></div>
+
+    <section class="bottom-note"><strong>Signal design</strong><p>Each left and right frequency is integrated independently, keeping phase continuous through every ramp. All enabled tracks are summed into one stereo file. If the total would exceed 95% of digital full scale, the entire mix is scaled by one factor to prevent clipping without altering relative track levels.</p></section>
+    <footer>SONORA · Pyodide · Audio and project data processed in your browser</footer>
+  </main>
+  <div id="toast" role="status" aria-live="polite"></div>
+<script>
+const DEFAULT_PROJECT = {"duration": 100, "sample_rate": 48000, "bit_depth": 24, "tracks": [{"name": "Delta", "enabled": true, "curves": {"amp": {"mode": "linear", "points": [{"t": 0, "v": 0}, {"t": 10, "v": 40}, {"t": 20, "v": 40}, {"t": 30, "v": 40}, {"t": 40, "v": 40}, {"t": 50, "v": 40}, {"t": 60, "v": 40}, {"t": 70, "v": 40}, {"t": 80, "v": 40}, {"t": 90, "v": 40}, {"t": 95, "v": 20}, {"t": 100, "v": 0}]}, "beat": {"mode": "linear", "points": [{"t": 0, "v": 5}, {"t": 10, "v": 5}, {"t": 20, "v": 4}, {"t": 30, "v": 3}, {"t": 40, "v": 4}, {"t": 50, "v": 5}, {"t": 60, "v": 4}, {"t": 70, "v": 3}, {"t": 80, "v": 4}, {"t": 90, "v": 5}, {"t": 95, "v": 5}, {"t": 100, "v": 5}]}, "carrier": {"mode": "linear", "points": [{"t": 0, "v": 200}, {"t": 10, "v": 200}, {"t": 20, "v": 200}, {"t": 30, "v": 200}, {"t": 40, "v": 200}, {"t": 50, "v": 200}, {"t": 60, "v": 200}, {"t": 70, "v": 200}, {"t": 80, "v": 200}, {"t": 90, "v": 200}, {"t": 95, "v": 200}, {"t": 100, "v": 200}]}}}, {"name": "Theta", "enabled": true, "curves": {"amp": {"mode": "smooth", "points": [{"t": 0, "v": 0}, {"t": 10, "v": 0}, {"t": 20, "v": 0}, {"t": 30, "v": 10}, {"t": 40, "v": 12}, {"t": 50, "v": 12}, {"t": 60, "v": 12}, {"t": 70, "v": 12}, {"t": 80, "v": 8}, {"t": 90, "v": 4}, {"t": 95, "v": 2}, {"t": 100, "v": 0}]}, "beat": {"mode": "smooth", "points": [{"t": 0, "v": 6}, {"t": 10, "v": 6}, {"t": 20, "v": 6}, {"t": 30, "v": 6}, {"t": 40, "v": 6}, {"t": 50, "v": 6}, {"t": 60, "v": 6}, {"t": 70, "v": 6}, {"t": 80, "v": 6}, {"t": 90, "v": 6}, {"t": 95, "v": 6}, {"t": 100, "v": 6}]}, "carrier": {"mode": "smooth", "points": [{"t": 0, "v": 240}, {"t": 10, "v": 240}, {"t": 20, "v": 240}, {"t": 30, "v": 240}, {"t": 40, "v": 240}, {"t": 50, "v": 240}, {"t": 60, "v": 240}, {"t": 70, "v": 240}, {"t": 80, "v": 240}, {"t": 90, "v": 240}, {"t": 95, "v": 240}, {"t": 100, "v": 240}]}}}, {"name": "Alpha", "enabled": true, "curves": {"amp": {"mode": "smooth", "points": [{"t": 0, "v": 0}, {"t": 10, "v": 0}, {"t": 20, "v": 0}, {"t": 30, "v": 0}, {"t": 40, "v": 0}, {"t": 50, "v": 6}, {"t": 60, "v": 9}, {"t": 70, "v": 10}, {"t": 80, "v": 10}, {"t": 90, "v": 7}, {"t": 95, "v": 4}, {"t": 100, "v": 0}]}, "beat": {"mode": "smooth", "points": [{"t": 0, "v": 10}, {"t": 10, "v": 10}, {"t": 20, "v": 10}, {"t": 30, "v": 10}, {"t": 40, "v": 10}, {"t": 50, "v": 10}, {"t": 60, "v": 10}, {"t": 70, "v": 10}, {"t": 80, "v": 10}, {"t": 90, "v": 10}, {"t": 95, "v": 10}, {"t": 100, "v": 10}]}, "carrier": {"mode": "smooth", "points": [{"t": 0, "v": 280}, {"t": 10, "v": 280}, {"t": 20, "v": 280}, {"t": 30, "v": 280}, {"t": 40, "v": 280}, {"t": 50, "v": 280}, {"t": 60, "v": 280}, {"t": 70, "v": 280}, {"t": 80, "v": 280}, {"t": 90, "v": 280}, {"t": 95, "v": 280}, {"t": 100, "v": 280}]}}}, {"name": "Beta", "enabled": true, "curves": {"amp": {"mode": "smooth", "points": [{"t": 0, "v": 0}, {"t": 10, "v": 0}, {"t": 20, "v": 0}, {"t": 30, "v": 0}, {"t": 40, "v": 0}, {"t": 50, "v": 0}, {"t": 60, "v": 0}, {"t": 70, "v": 5}, {"t": 80, "v": 8}, {"t": 90, "v": 8}, {"t": 95, "v": 3}, {"t": 100, "v": 0}]}, "beat": {"mode": "smooth", "points": [{"t": 0, "v": 18}, {"t": 10, "v": 18}, {"t": 20, "v": 18}, {"t": 30, "v": 18}, {"t": 40, "v": 18}, {"t": 50, "v": 18}, {"t": 60, "v": 18}, {"t": 70, "v": 18}, {"t": 80, "v": 18}, {"t": 90, "v": 18}, {"t": 95, "v": 18}, {"t": 100, "v": 18}]}, "carrier": {"mode": "smooth", "points": [{"t": 0, "v": 330}, {"t": 10, "v": 330}, {"t": 20, "v": 330}, {"t": 30, "v": 330}, {"t": 40, "v": 330}, {"t": 50, "v": 330}, {"t": 60, "v": 330}, {"t": 70, "v": 330}, {"t": 80, "v": 330}, {"t": 90, "v": 330}, {"t": 95, "v": 330}, {"t": 100, "v": 330}]}}}, {"name": "Gamma", "enabled": false, "curves": {"amp": {"mode": "smooth", "points": [{"t": 0, "v": 0}, {"t": 10, "v": 0}, {"t": 20, "v": 0}, {"t": 30, "v": 0}, {"t": 40, "v": 0}, {"t": 50, "v": 0}, {"t": 60, "v": 0}, {"t": 70, "v": 0}, {"t": 80, "v": 4}, {"t": 90, "v": 5}, {"t": 95, "v": 2}, {"t": 100, "v": 0}]}, "beat": {"mode": "smooth", "points": [{"t": 0, "v": 40}, {"t": 10, "v": 40}, {"t": 20, "v": 40}, {"t": 30, "v": 40}, {"t": 40, "v": 40}, {"t": 50, "v": 40}, {"t": 60, "v": 40}, {"t": 70, "v": 40}, {"t": 80, "v": 40}, {"t": 90, "v": 40}, {"t": 95, "v": 40}, {"t": 100, "v": 40}]}, "carrier": {"mode": "smooth", "points": [{"t": 0, "v": 380}, {"t": 10, "v": 380}, {"t": 20, "v": 380}, {"t": 30, "v": 380}, {"t": 40, "v": 380}, {"t": 50, "v": 380}, {"t": 60, "v": 380}, {"t": 70, "v": 380}, {"t": 80, "v": 380}, {"t": 90, "v": 380}, {"t": 95, "v": 380}, {"t": 100, "v": 380}]}}}]};
+const WORKER_SOURCE = "\"use strict\";\nconst BASE=\"https://cdn.jsdelivr.net/pyodide/v0.27.7/full/\";\nconst PYTHON_SOURCE = \"\\\"\\\"\\\"Offline stereo binaural-beat synthesis.\\n\\nEach track is independent: left frequency = carrier, right = carrier + beat.\\nPhases are integrated continuously from instantaneous frequencies. A sum is\\npeak-limited with a single global attenuation factor if necessary.\\n\\\"\\\"\\\"\\nfrom __future__ import annotations\\n\\nimport math\\nimport wave\\nfrom pathlib import Path\\nfrom typing import Any\\n\\nimport numpy as np\\nfrom scipy.interpolate import PchipInterpolator\\n\\nDURATION = 100.0\\nMAX_TRACKS = 5\\nPOINT_COUNT = 12\\nVALID_RATES = {44100, 48000, 96000}\\nVALID_DEPTHS = {16, 24}\\nPARAM_LIMITS = {\\n    \\\"amp\\\": (0.0, 100.0),\\n    \\\"beat\\\": (0.0, 60.0),\\n    \\\"carrier\\\": (50.0, 1200.0),\\n}\\n\\n\\nclass ProjectError(ValueError):\\n    pass\\n\\n\\ndef validate_project(project: dict[str, Any]) -> dict[str, Any]:\\n    if not isinstance(project, dict):\\n        raise ProjectError(\\\"Project must be a JSON object\\\")\\n    if project.get(\\\"duration\\\") != 100:\\n        raise ProjectError(\\\"Duration must be exactly 100 seconds\\\")\\n    tracks = project.get(\\\"tracks\\\")\\n    if not isinstance(tracks, list) or len(tracks) != MAX_TRACKS:\\n        raise ProjectError(\\\"Project must contain exactly five programmable tracks\\\")\\n    names = [\\\"Delta\\\", \\\"Theta\\\", \\\"Alpha\\\", \\\"Beta\\\", \\\"Gamma\\\"]\\n    for idx, track in enumerate(tracks):\\n        if not isinstance(track, dict):\\n            raise ProjectError(f\\\"Track {idx + 1} must be an object\\\")\\n        if track.get(\\\"name\\\") != names[idx]:\\n            raise ProjectError(f\\\"Expected track name {names[idx]}\\\")\\n        if type(track.get(\\\"enabled\\\")) is not bool:\\n            raise ProjectError(f\\\"{names[idx]} enabled must be true/false\\\")\\n        curves = track.get(\\\"curves\\\")\\n        if not isinstance(curves, dict):\\n            raise ProjectError(f\\\"{names[idx]} curves missing\\\")\\n        for param, (lower, upper) in PARAM_LIMITS.items():\\n            curve = curves.get(param)\\n            if not isinstance(curve, dict) or curve.get(\\\"mode\\\") not in {\\\"linear\\\", \\\"smooth\\\"}:\\n                raise ProjectError(f\\\"{names[idx]} {param}: invalid interpolation\\\")\\n            points = curve.get(\\\"points\\\")\\n            if not isinstance(points, list) or len(points) != POINT_COUNT:\\n                raise ProjectError(f\\\"{names[idx]} {param}: expected 12 control points\\\")\\n            prev_t = -1.0\\n            for j, point in enumerate(points):\\n                if not isinstance(point, dict):\\n                    raise ProjectError(\\\"Invalid point\\\")\\n                t, v = point.get(\\\"t\\\"), point.get(\\\"v\\\")\\n                if type(t) not in (int, float) or type(v) not in (int, float):\\n                    raise ProjectError(f\\\"{names[idx]} {param}: nonnumeric point\\\")\\n                if not math.isfinite(t) or not math.isfinite(v):\\n                    raise ProjectError(\\\"NaN/infinite values are not allowed\\\")\\n                if not 0 <= t <= DURATION or not lower <= v <= upper:\\n                    raise ProjectError(f\\\"{names[idx]} {param}: point outside allowed range\\\")\\n                if j == 0 and t != 0 or j == POINT_COUNT - 1 and t != DURATION:\\n                    raise ProjectError(f\\\"{names[idx]} {param}: endpoints must be at 0 and 100s\\\")\\n                if j and t - prev_t < 0.499:\\n                    raise ProjectError(f\\\"{names[idx]} {param}: points must remain 0.5s apart\\\")\\n                prev_t = t\\n    if project.get(\\\"sample_rate\\\") not in VALID_RATES:\\n        raise ProjectError(\\\"Invalid sample rate\\\")\\n    if project.get(\\\"bit_depth\\\") not in VALID_DEPTHS:\\n        raise ProjectError(\\\"Invalid bit depth\\\")\\n    return project\\n\\n\\ndef curve_at(curve: dict[str, Any], t: np.ndarray) -> np.ndarray:\\n    pts = curve[\\\"points\\\"]\\n    xs = np.asarray([p[\\\"t\\\"] for p in pts], dtype=np.float64)\\n    ys = np.asarray([p[\\\"v\\\"] for p in pts], dtype=np.float64)\\n    if curve[\\\"mode\\\"] == \\\"smooth\\\":\\n        return PchipInterpolator(xs, ys)(t)\\n    return np.interp(t, xs, ys)\\n\\n\\ndef render_wav(project: dict[str, Any], output_path: str | Path) -> dict[str, Any]:\\n    validate_project(project)\\n    sr = int(project[\\\"sample_rate\\\"])\\n    depth = int(project[\\\"bit_depth\\\"])\\n    n = int(DURATION * sr)\\n    # Float32 mixtures give ample internal precision for audio, while each\\n    # frequency/phase integration is performed in float64 to avoid drift.\\n    left = np.zeros(n, dtype=np.float32)\\n    right = np.zeros(n, dtype=np.float32)\\n    active = 0\\n    for track in project[\\\"tracks\\\"]:\\n        if not track[\\\"enabled\\\"]:\\n            continue\\n        curves = track[\\\"curves\\\"]\\n        if max(p[\\\"v\\\"] for p in curves[\\\"amp\\\"][\\\"points\\\"]) == 0:\\n            continue\\n        active += 1\\n        phase_l = 0.0\\n        phase_r = 0.0\\n        # Chunking avoids large temporary arrays on a 2-GB Raspberry Pi.\\n        chunk = sr * 2\\n        for start in range(0, n, chunk):\\n            end = min(start + chunk, n)\\n            t = np.arange(start, end, dtype=np.float64) / sr\\n            gain = np.clip(curve_at(curves[\\\"amp\\\"], t), 0, 100) / 100.0\\n            carrier = np.clip(curve_at(curves[\\\"carrier\\\"], t), *PARAM_LIMITS[\\\"carrier\\\"])\\n            beat = np.clip(curve_at(curves[\\\"beat\\\"], t), *PARAM_LIMITS[\\\"beat\\\"])\\n            # sample-end phase integration; no phase resets between chunks.\\n            p_l = phase_l + (2 * np.pi / sr) * np.cumsum(carrier)\\n            p_r = phase_r + (2 * np.pi / sr) * np.cumsum(carrier + beat)\\n            left[start:end] += (gain * np.sin(p_l)).astype(np.float32)\\n            right[start:end] += (gain * np.sin(p_r)).astype(np.float32)\\n            phase_l = float(p_l[-1] % (2 * np.pi))\\n            phase_r = float(p_r[-1] % (2 * np.pi))\\n    # 5-ms safety fade guards against a sudden start/stop when users set an\\n    # endpoint gain above zero. Does not affect their 10-second fades.\\n    fade_n = int(sr * 0.005)\\n    fade = np.linspace(0, 1, fade_n, dtype=np.float32)\\n    for channel in (left, right):\\n        channel[:fade_n] *= fade\\n        channel[-fade_n:] *= fade[::-1]\\n    peak_before = float(max(np.max(np.abs(left)), np.max(np.abs(right))))\\n    peak_target = 0.95\\n    applied_gain = min(1.0, peak_target / peak_before) if peak_before > 0 else 1.0\\n    if applied_gain < 1:\\n        left *= applied_gain\\n        right *= applied_gain\\n    peak_after = float(max(np.max(np.abs(left)), np.max(np.abs(right))))\\n    output_path = Path(output_path)\\n    output_path.parent.mkdir(parents=True, exist_ok=True)\\n    # Stream the file rather than allocating another full stereo array.\\n    with wave.open(str(output_path), \\\"wb\\\") as wav:\\n        wav.setnchannels(2)\\n        wav.setsampwidth(depth // 8)\\n        wav.setframerate(sr)\\n        frames = sr  # one second of interleaved samples at a time\\n        for start in range(0, n, frames):\\n            end = min(start + frames, n)\\n            interleaved = np.column_stack((left[start:end], right[start:end])).ravel()\\n            if depth == 16:\\n                data = np.rint(interleaved * 32767).astype('<i2').tobytes()\\n            else:\\n                i32 = np.rint(interleaved * 8388607).astype('<i4')\\n                data = i32.view(np.uint8).reshape(-1, 4)[:, :3].copy().tobytes()\\n            wav.writeframesraw(data)\\n    return {\\n        \\\"duration_s\\\": 100,\\n        \\\"sample_rate\\\": sr,\\n        \\\"bit_depth\\\": depth,\\n        \\\"active_tracks\\\": active,\\n        \\\"peak_before\\\": round(peak_before, 4),\\n        \\\"peak_after\\\": round(peak_after, 4),\\n        \\\"global_gain\\\": round(applied_gain, 4),\\n        \\\"size_bytes\\\": output_path.stat().st_size,\\n    }\\n\";\nlet runtime;\nasync function boot(){\n  if(runtime) return runtime;\n  self.postMessage({type:\"progress\",message:\"Loading Python, NumPy and SciPy\u2026\"});\n  importScripts(BASE+\"pyodide.js\");\n  const py=await loadPyodide({indexURL:BASE});\n  await py.loadPackage([\"numpy\",\"scipy\"]);\n  py.runPython(PYTHON_SOURCE);\n  runtime=py;return py;\n}\nself.onmessage=async ({data})=>{\n  try{\n    const py=await boot();\n    self.postMessage({type:\"progress\",message:\"Synthesizing 100-second stereo WAV\u2026\"});\n    py.globals.set(\"project_json\",data.project);\n    const stats=JSON.parse(py.runPython(`import json\nstats = render_wav(json.loads(project_json), '/tmp/sonora.wav')\njson.dumps(stats)`));\n    const wav=py.FS.readFile('/tmp/sonora.wav');\n    py.FS.unlink('/tmp/sonora.wav');\n    self.postMessage({type:\"done\",stats,wav},[wav.buffer]);\n  }catch(e){self.postMessage({type:\"error\",message:String(e.message||e)});}\n};\n";
+"use strict";
+// Editable splines use PCHIP (shape-preserving cubic Hermite interpolation).
+// Python uses scipy.interpolate.PchipInterpolator for matching audio envelopes.
+const COLORS = ["#476ed1", "#2b9e8f", "#bd8b31", "#ba6b83", "#865db5"];
+const PARAMETERS = {
+  amp: {label:"Amplitude", unit:"%", min:0, max:100, decimals:1},
+  beat: {label:"Beat frequency", unit:"Hz", min:0, max:60, decimals:2},
+  carrier: {label:"Carrier · left ear", unit:"Hz", min:50, max:1200, decimals:1}
+};
+const NAMES = ["Delta","Theta","Alpha","Beta","Gamma"];
+const $ = s => document.querySelector(s);
+let project, original, selected=null, dirty=true, rendering=false;
+let worker=null, wavUrl=null, revision=0, renderRevision=0;
+const chartRegistry = [];
+
+function safeProject(p){
+  if (!p || p.duration !== 100 || !Array.isArray(p.tracks) || p.tracks.length !== 5) return false;
+  if (![44100,48000,96000].includes(p.sample_rate) || ![16,24].includes(p.bit_depth)) return false;
+  return p.tracks.every((track,idx) => track && track.name===NAMES[idx] && typeof track.enabled==="boolean" &&
+    Object.entries(PARAMETERS).every(([k,d])=> {
+      const c=track.curves?.[k]; if(!c || !["linear","smooth"].includes(c.mode) || c.points?.length!==12) return false;
+      return c.points.every((point,j)=>point && Number.isFinite(point.t)&&Number.isFinite(point.v)&& point.v>=d.min &&point.v<=d.max&&
+        point.t>=0&&point.t<=100&&(j===0?point.t===0:point.t-c.points[j-1].t>=.499)&&(j!==11||point.t===100));
+    }));
+}
+function save(){try{localStorage.setItem("sonora_project_v1", JSON.stringify(project));}catch{}}
+function releaseAudio(){
+  const audio=$("#preview");audio.pause();audio.removeAttribute("src");audio.load();audio.classList.remove("ready");
+  if(wavUrl){URL.revokeObjectURL(wavUrl);wavUrl=null;}
+  setDownload(false);$("#playPi").disabled=true;
+}
+function markDirty(){revision++;dirty=true;save();releaseAudio();if(!rendering){setStatus("Edits saved · render needed");$("#stopPi").disabled=true;$("#renderInfo").textContent="Render the edited project to update audio and WAV download.";}}
+function setDownload(enabled){const a=$("#downloadWav");a.classList.toggle("disabled",!enabled);a.setAttribute("aria-disabled",String(!enabled));if(enabled&&wavUrl)a.href=wavUrl;else a.removeAttribute("href");}
+function flash(message){const t=$("#toast");t.textContent=message;t.classList.add("visible");clearTimeout(flash.timer);flash.timer=setTimeout(()=>t.classList.remove("visible"),3000);}
+function setStatus(message,type="ok"){$("#status").className="status"+(type==="ok"?"":" "+type);$("#status").innerHTML='<span class="status-dot"></span> '+message;}
+function pointsOf(ti,k){return project.tracks[ti].curves[k].points;}
+function getRange(curve,k){
+  const values=curve.points.map(p=>p.v), min=Math.min(...values),max=Math.max(...values);
+  if(k==="amp")return [0,100];
+  let pad=k==="beat"?Math.max(2,(max-min)*.6):Math.max(25,(max-min)*.65);
+  let lo=Math.max(PARAMETERS[k].min,Math.floor((min-pad)/(k==="beat"?1:10))*(k==="beat"?1:10));
+  let hi=Math.min(PARAMETERS[k].max,Math.ceil((max+pad)/(k==="beat"?1:10))*(k==="beat"?1:10));
+  if(hi-lo < (k==="beat"?5:50)){hi=Math.min(PARAMETERS[k].max,lo+(k==="beat"?5:50));lo=Math.max(PARAMETERS[k].min,hi-(k==="beat"?5:50));}
+  return [lo,hi];
+}
+function pchipSlopes(points){
+  const n=points.length, h=[],delta=[],d=Array(n).fill(0);
+  for(let i=0;i<n-1;i++){h.push(points[i+1].t-points[i].t);delta.push((points[i+1].v-points[i].v)/h[i]);}
+  if(n===2)return [delta[0],delta[0]];
+  function endpoint(h1,h2,del1,del2){let val=((2*h1+h2)*del1-h1*del2)/(h1+h2);
+    if(Math.sign(val)!==Math.sign(del1))return 0;
+    if(Math.sign(del1)!==Math.sign(del2)&&Math.abs(val)>3*Math.abs(del1))return 3*del1;
+    return val;}
+  d[0]=endpoint(h[0],h[1],delta[0],delta[1]);
+  d[n-1]=endpoint(h[n-2],h[n-3],delta[n-2],delta[n-3]);
+  for(let i=1;i<n-1;i++){
+    if(delta[i-1]===0||delta[i]===0||Math.sign(delta[i-1])!==Math.sign(delta[i]))d[i]=0;
+    else{const w1=2*h[i]+h[i-1], w2=h[i]+2*h[i-1];d[i]=(w1+w2)/(w1/delta[i-1]+w2/delta[i]);}
+  }
+  return d;
+}
+function curveValue(curve,x,slopes){
+  const p=curve.points;let k=0;
+  while(k<p.length-2&&p[k+1].t<x)k++;
+  const a=p[k],b=p[k+1],span=b.t-a.t, q=Math.max(0,Math.min(1,(x-a.t)/span));
+  if(curve.mode==="linear")return a.v+q*(b.v-a.v);
+  const h00=2*q*q*q-3*q*q+1,h10=q*q*q-2*q*q+q,h01=-2*q*q*q+3*q*q,h11=q*q*q-q*q;
+  return h00*a.v+h10*span*slopes[k]+h01*b.v+h11*span*slopes[k+1];
+}
+function createPlot(ti,k){
+  const conf=PARAMETERS[k],tr=project.tracks[ti],curve=tr.curves[k];
+  const wrap=document.createElement("div");wrap.className="plot";
+  const head=document.createElement("div");head.className="plot-top";
+  const name=document.createElement("div");name.className="plot-name";
+  const dot=document.createElement("span");dot.className="plot-dot";name.append(dot,document.createTextNode(conf.label));
+  const mode=document.createElement("select");mode.title="Interpolation style";
+  mode.innerHTML='<option value="smooth">Smooth spline</option><option value="linear">Linear</option>';
+  mode.value=curve.mode;mode.addEventListener("change",()=>{curve.mode=mode.value;markDirty();drawAll();});
+  head.append(name,mode);
+  const canvas=document.createElement("canvas");canvas.setAttribute("aria-label",`${tr.name} ${conf.label}, editable 12-point curve`);
+  const sub=document.createElement("div");sub.className="plot-sub";
+  sub.innerHTML=`<span>0—100 seconds</span><span>${conf.unit}</span>`;
+  wrap.append(head,canvas,sub);
+  const obj={ti,k,canvas,dragging:null,frozenRange:null,metrics:null};chartRegistry.push(obj);
+  canvas.addEventListener("pointerdown",ev=>{
+    const box=canvas.getBoundingClientRect(),px=ev.clientX-box.left,py=ev.clientY-box.top;
+    const m=obj.metrics;if(!m)return;
+    let idx=0,dist=Infinity;
+    curve.points.forEach((p,i)=>{const x=m.L+(p.t/100)*m.W,y=m.T+(m.hi-p.v)/(m.hi-m.lo)*m.H;
+      const d=Math.hypot(x-px,y-py);if(d<dist){idx=i;dist=d;}});
+    obj.dragging=idx;obj.frozenRange=getRange(curve,k);selected={ti,k,idx};
+    canvas.setPointerCapture(ev.pointerId);
+    renderInspector();drawAll();ev.preventDefault();
+  });
+  canvas.addEventListener("pointermove",ev=>{
+    if(obj.dragging===null||!obj.metrics)return;
+    const p=curve.points[obj.dragging],m=obj.metrics,box=canvas.getBoundingClientRect();
+    const px=ev.clientX-box.left,py=ev.clientY-box.top;
+    const range=obj.frozenRange||[m.lo,m.hi];
+    const minT=obj.dragging===0?0:curve.points[obj.dragging-1].t+.5;
+    const maxT=obj.dragging===11?100:curve.points[obj.dragging+1].t-.5;
+    if(obj.dragging!==0&&obj.dragging!==11)p.t=rounded(Math.max(minT,Math.min(maxT,100*(px-m.L)/m.W)),1);
+    p.v=rounded(Math.max(conf.min,Math.min(conf.max,range[1]-(py-m.T)/m.H*(range[1]-range[0]))),k==="beat"?2:1);
+    drawAll();syncInspector();ev.preventDefault();
+  });
+  const endDrag=()=>{if(obj.dragging!==null){obj.dragging=null;obj.frozenRange=null;markDirty();drawAll();renderInspector();}};
+  canvas.addEventListener("pointerup",endDrag);canvas.addEventListener("pointercancel",endDrag);
+  return wrap;
+}
+function rounded(v,n){return Number(v.toFixed(n));}
+function renderTracks(){
+  chartRegistry.length=0;const host=$("#tracks");host.replaceChildren();
+  project.tracks.forEach((tr,i)=>{
+    const card=document.createElement("section");card.className="track"+(tr.enabled?" enabled":"");card.style.setProperty("--track-color",COLORS[i]);
+    const head=document.createElement("div");head.className="track-head";
+    head.innerHTML=`<div class="track-info"><span class="track-mark"></span><div class="track-label"><strong>${NAMES[i]}</strong><span>${i===0?"Reference example · editable":`Layer ${String(i+1).padStart(2,"0")} · independent controls`}</span></div></div>`;
+    const toggle=document.createElement("label");toggle.className="track-check";
+    const check=document.createElement("input");check.type="checkbox";check.checked=tr.enabled;
+    const text=document.createElement("span");text.textContent=tr.enabled?"Enabled":"Muted";
+    check.addEventListener("change",()=>{tr.enabled=check.checked;text.textContent=tr.enabled?"Enabled":"Muted";card.classList.toggle("enabled",tr.enabled);$("#enabledCount").textContent=project.tracks.filter(t=>t.enabled).length;markDirty();});
+    toggle.append(check,text);head.append(toggle);card.append(head);
+    const plots=document.createElement("div");plots.className="plots";
+    ["amp","beat","carrier"].forEach(k=>plots.append(createPlot(i,k)));
+    card.append(plots);host.append(card);
+  });
+  $("#enabledCount").textContent=project.tracks.filter(t=>t.enabled).length;
+  requestAnimationFrame(drawAll);
+}
+function drawAll(){chartRegistry.forEach(drawPlot);}
+function drawPlot(o){
+  const canvas=o.canvas,rect=canvas.getBoundingClientRect();if(rect.width<20)return;
+  const ratio=Math.min(window.devicePixelRatio||1,2),w=rect.width,h=rect.height;
+  canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
+  const ctx=canvas.getContext("2d");ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,w,h);
+  const L=38,R=10,T=10,B=23,W=w-L-R,H=h-T-B;
+  const tr=project.tracks[o.ti],curve=tr.curves[o.k],range=o.frozenRange||getRange(curve,o.k),lo=range[0],hi=range[1];
+  o.metrics={L,T,W,H,lo,hi};const x=t=>L+W*t/100,y=v=>T+H*(hi-v)/(hi-lo);
+  ctx.lineWidth=1;ctx.font="10px -apple-system, sans-serif";ctx.textAlign="right";ctx.textBaseline="middle";
+  for(let j=0;j<=4;j++){
+    const v=lo+(hi-lo)*j/4, yy=y(v);ctx.strokeStyle="#e7ecf2";ctx.beginPath();ctx.moveTo(L,yy);ctx.lineTo(w-R,yy);ctx.stroke();ctx.fillStyle="#90a0b2";
+    ctx.fillText(o.k==="beat"?String(rounded(v,1)):String(Math.round(v)),L-6,yy);
+  }
+  ctx.textAlign="center";ctx.textBaseline="top";
+  for(let j=0;j<=4;j++){
+    const xx=x(j*25);ctx.strokeStyle="#eff2f6";ctx.beginPath();ctx.moveTo(xx,T);ctx.lineTo(xx,T+H);ctx.stroke();ctx.fillStyle="#9aa7b5";ctx.fillText(String(j*25),xx,h-B+6);
+  }
+  const slopes=curve.mode==="smooth"?pchipSlopes(curve.points):null;
+  ctx.beginPath();
+  for(let i=0;i<=Math.round(W);i++){
+    const t=100*i/Math.round(W),v=curveValue(curve,t,slopes);
+    if(i===0)ctx.moveTo(x(t),y(v));else ctx.lineTo(x(t),y(v));
+  }
+  ctx.lineWidth=2.3;ctx.strokeStyle=COLORS[o.ti];ctx.stroke();
+  curve.points.forEach((p,j)=>{
+    const marked=selected&&selected.ti===o.ti&&selected.k===o.k&&selected.idx===j;
+    ctx.beginPath();ctx.arc(x(p.t),y(p.v),marked?6.2:4.1,0,Math.PI*2);
+    ctx.fillStyle=marked?COLORS[o.ti]:"#fff";ctx.fill();ctx.lineWidth=marked?2.5:1.9;ctx.strokeStyle=COLORS[o.ti];ctx.stroke();
+    if(marked){ctx.beginPath();ctx.arc(x(p.t),y(p.v),9,0,Math.PI*2);ctx.lineWidth=1;ctx.strokeStyle=COLORS[o.ti]+"4d";ctx.stroke();}
+  });
+}
+function renderInspector(){
+  const time=$("#pointTime"),value=$("#pointValue");
+  if(!selected){time.disabled=value.disabled=true;$("#selectionName").textContent="Select a control point";$("#selectionDescription").textContent="All 15 curves have twelve points.";$("#pointUnit").textContent="—";return;}
+  const {ti,k,idx}=selected,point=pointsOf(ti,k)[idx],d=PARAMETERS[k];
+  $("#selectionName").textContent=`${NAMES[ti]} · ${d.label} · point ${idx+1}/12`;
+  $("#selectionDescription").textContent="Drag in graph or enter an exact value below.";
+  time.disabled=idx===0||idx===11;value.disabled=false;value.min=d.min;value.max=d.max;
+  time.min=idx===0?0:pointsOf(ti,k)[idx-1].t+.5;
+  time.max=idx===11?100:pointsOf(ti,k)[idx+1].t-.5;
+  $("#pointUnit").textContent=d.unit;syncInspector();
+}
+function syncInspector(){if(!selected)return;const p=pointsOf(selected.ti,selected.k)[selected.idx];$("#pointTime").value=p.t;$("#pointValue").value=p.v;}
+function pointInput(which){
+  if(!selected)return;
+  const {ti,k,idx}=selected,points=pointsOf(ti,k),p=points[idx],n=Number(which==="time"?$("#pointTime").value:$("#pointValue").value);
+  if(!Number.isFinite(n))return;
+  if(which==="time"){
+    if(idx===0||idx===11)return;
+    p.t=rounded(Math.max(points[idx-1].t+.5,Math.min(points[idx+1].t-.5,n)),1);
+  }else p.v=rounded(Math.max(PARAMETERS[k].min,Math.min(PARAMETERS[k].max,n)),k==="beat"?2:1);
+  syncInspector();drawAll();markDirty();
+}
+function finishRender(){rendering=false;$("#renderBtn").disabled=false;$("#stopPi").disabled=!wavUrl;}
+function failRender(message){if(worker){worker.terminate();worker=null;}finishRender();setStatus("Render failed","error");$("#renderInfo").textContent=message+" Try again with an internet connection, or select 44.1 kHz / 16-bit.";}
+function getWorker(){
+  if(worker)return worker;
+  const url=URL.createObjectURL(new Blob([WORKER_SOURCE],{type:"text/javascript"}));
+  try{worker=new Worker(url);}finally{URL.revokeObjectURL(url);}
+  const current=worker;
+  current.onmessage=({data})=>{
+    if(worker!==current||!rendering)return;
+    if(data.type==="progress"){setStatus(data.message,"busy");return;}
+    if(data.type==="error"){failRender(data.message);return;}
+    if(data.type!=="done")return;
+    try{
+      if(renderRevision!==revision){finishRender();setStatus("Project changed · render again");$("#renderInfo").textContent="The project changed while rendering. Render again to hear the latest edits.";return;}
+      wavUrl=URL.createObjectURL(new Blob([data.wav],{type:"audio/wav"}));
+      const audio=$("#preview");audio.src=wavUrl;audio.volume=Number($("#volume").value)/100;audio.classList.add("ready");audio.load();
+      dirty=false;setDownload(true);$("#playPi").disabled=false;finishRender();setStatus("WAV ready · press Play");
+      const s=data.stats;$("#renderInfo").textContent=`${s.active_tracks} active tracks · ${s.sample_rate/1000} kHz · ${s.bit_depth}-bit stereo · ${(s.size_bytes/1048576).toFixed(1)} MiB · Digital mix peak ${Math.round(s.peak_after*100)}% · ${s.global_gain<1?`Automatic overall attenuation ${Math.round(s.global_gain*100)}%`:"No peak attenuation required"}`;
+    }catch(e){releaseAudio();failRender(e.message);}
+  };
+  current.onerror=e=>{if(worker===current)failRender(e.message||"Python worker failed");};
+  current.onmessageerror=()=>{if(worker===current)failRender("Unable to transfer rendered audio");};
+  return worker;
+}
+function execute(){
+  if(rendering)return;
+  releaseAudio();renderRevision=revision;rendering=true;$("#renderBtn").disabled=true;$("#stopPi").disabled=false;setStatus("Preparing local synthesis…","busy");
+  try{getWorker().postMessage({project:JSON.stringify(project)});}catch(e){failRender(e.message);}
+}
+async function play(){
+  if(!wavUrl||dirty||rendering)return;
+  try{await $("#preview").play();}catch(e){flash("Playback unavailable: "+e.message+". Try the audio controls or download the WAV.");}
+}
+function stop(){
+  if(rendering){if(worker){worker.terminate();worker=null;}finishRender();setStatus("Render cancelled");return;}
+  const audio=$("#preview");audio.pause();try{audio.currentTime=0;}catch{}setStatus(wavUrl?"WAV ready · stopped":"Stopped");
+}
+function exportProject(){const data=new Blob([JSON.stringify(project,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(data);a.download="sonora-100s-project.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);}
+async function init(){
+  const d=DEFAULT_PROJECT;original=d;
+  try{const saved=JSON.parse(localStorage.getItem("sonora_project_v1"));project=safeProject(saved)?saved:structuredClone(d);}catch{project=structuredClone(d);}
+  $("#sampleRate").value=project.sample_rate;$("#bitDepth").value=project.bit_depth;
+  $("#sampleRate").addEventListener("change",e=>{project.sample_rate=Number(e.target.value);markDirty();});
+  $("#bitDepth").addEventListener("change",e=>{project.bit_depth=Number(e.target.value);markDirty();});
+  $("#renderBtn").addEventListener("click",execute);
+  $("#playPi").addEventListener("click",play);
+  const audio=$("#preview");audio.volume=.15;
+  $("#volume").addEventListener("input",e=>{audio.volume=Number(e.target.value)/100;$("#volumeLabel").textContent=e.target.value+"%";});
+  audio.addEventListener("play",()=>{if(wavUrl&&!rendering)setStatus("Playing stereo","busy");});
+  audio.addEventListener("pause",()=>{if(wavUrl&&!rendering)setStatus("WAV ready · paused");});
+  audio.addEventListener("ended",()=>{if(wavUrl&&!rendering)setStatus("Playback complete");});
+  audio.addEventListener("error",()=>{if(wavUrl&&!rendering){setStatus("Preview unavailable","error");flash("Download the WAV or try 44.1 kHz / 16-bit.");}});
+  $("#downloadWav").addEventListener("click",e=>{if(!wavUrl||dirty)e.preventDefault();});
+  setDownload(false);
+  $("#stopPi").addEventListener("click",stop);
+  $("#exportBtn").addEventListener("click",exportProject);
+  $("#resetBtn").addEventListener("click",()=>{if(confirm("Restore the five-lane example? Current edits will be replaced.")){project=structuredClone(original);selected=null;$("#sampleRate").value=project.sample_rate;$("#bitDepth").value=project.bit_depth;renderTracks();renderInspector();markDirty();flash("Example restored");}});
+  $("#importBtn").addEventListener("click",()=>$("#importFile").click());
+  $("#importFile").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{const candidate=JSON.parse(await file.text());if(!safeProject(candidate))throw Error("Invalid project file");project=candidate;selected=null;$("#sampleRate").value=project.sample_rate;$("#bitDepth").value=project.bit_depth;renderTracks();renderInspector();markDirty();flash("Project loaded");}catch(err){flash(err.message);}finally{e.target.value="";}});
+  $("#pointTime").addEventListener("change",()=>pointInput("time"));
+  $("#pointValue").addEventListener("change",()=>pointInput("value"));
+  window.addEventListener("resize",drawAll);renderTracks();renderInspector();setStatus("Ready · render when edited");
+}
+init().catch(err=>{setStatus("Failed to load","error");$("#renderInfo").textContent=err.message;});
+
+</script>
+</body>
+</html>
